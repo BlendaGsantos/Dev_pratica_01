@@ -5,32 +5,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Blenda Santos">
+    <link rel="stylesheet" type="text/css" href="css/styles.css" >
     <title>Padrões Web</title>
 </head>
 
 <body>
-    <HEAder>
+    <header>
         <H1>Desenvolvedores</H1>
         <section>
             <div id="name">
-                <label for="Por Nome"></label>
+                <label>Por Nome</label>
                 <input id="namesearch" placeholder="Digite aqui..." type="text">
             </div>
             <div id="language">
-                <label for="Por Linguagem:"></label>
+                <label>Por Linguagem:</label>
                 <div id="condition">
                     <label>
-                        <input id="1" type="radio" name="option" checked>
+                        <input id="1" type="radio" name="option" checked/>
                         <span>E</span>
                     </label>
                     <label>
-                        <input id="2" type="radio" name="option" checked>
+                        <input id="2" type="radio" name="option" checked/>
                         <span>OU</span>
                     </label>
                 </div>
             </div>
+            <div id="languageOptions">
+                <label>
+                    <input id="java" name="java" type="checkbox" checked/>
+                    <Span>Java</Span>
+                </label>
+                <label>
+                    <input id="js" name="js" type="checkbox" checked/>
+                    <Span>JavaScript</Span>
+                </label>
+                <label>
+                    <input id="php" name="php" type="checkbox" checked/>
+                    <Span>PHP</Span>
+                </label>
+                <label>
+                    <input id="python" name="python" type="checkbox" checked/>
+                    <Span>Python</Span>
+                </label>
+            </div>
         </section>
-    </HEAder>
+    </header>
+
+    <section class="result">
+        <div class="countResults">
+            <span id="countResults">
+                Resultados
+            </span>
+        </div>
+        <div class="container">
+            <div class="card" id="36392ffd-052e-41cf-a3f5-e574bef212b2">
+                <div class="profilePicture">
+                    <img class="image"id="avatarImg" src="images/dev.jpg" alt="Desenvolvedor">
+                </div>
+            </div>
+            <div class="profileDescription">
+                <div class="info">
+                  <h3 class="card-title" id="username"></h3>
+                  <small id="age"></small>
+                  <small id="mail"></small>
+                  <small id="phone"></small>
+                  <small id="github"></small>
+                  <small id="description"></small>
+                </div>
+              </div>
+        </div>
+
+    </section>
+
+
+    <script>
+        async function carregarUsuario() {
+          try {
+            const res = await fetch("https://randomuser.me/api/");
+            const data = await res.json();
+            const user = data.results[0];
+      
+            document.getElementById("avatarImg").src = user.picture.large;
+            document.getElementById("username").textContent = `${user.name.first} ${user.name.last}`;
+            document.getElementById("age").textContent = `Idade: ${user.dob.age}`;
+            document.getElementById("mail").textContent = `Email: ${user.email}`;
+            document.getElementById("phone").textContent = `Telefone: ${user.phone}`;
+      
+            // Github placeholder (como a API não retorna github, geramos um aleatório)
+            document.getElementById("github").textContent = `GitHub: @${user.login.username}`;
+      
+            // Descrição criada com base em campos da API
+            document.getElementById("description").textContent =
+              `Olá! Eu sou ${user.name.first}, tenho ${user.dob.age} anos e moro em ${user.location.city}, ${user.location.state}.`;
+      
+          } catch (err) {
+            console.error("Erro ao carregar usuário:", err);
+          }
+        }
+      
+        window.onload = carregarUsuario;
+      </script>
+      
+      
 </body>
 
 </html>
