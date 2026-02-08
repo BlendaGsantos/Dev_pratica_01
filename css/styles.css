@@ -32,6 +32,19 @@ label{
     margin-top: 8px;
 }
 
+#languageOptions {
+    display: flex;
+    align-items: center;
+    max-width: 180px;
+    min-width: 100px;
+    flex-wrap: wrap;
+    margin: 1.2% 0px;
+}
+
+section > div:not(:first-child){
+    padding: 0 20px;
+}
+
 .result {
     background-color: #ededed;
 }
